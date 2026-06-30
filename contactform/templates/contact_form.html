@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:Arial, sans-serif;
+    }
+
+    body{
+        background:#f4f4f4;
+    }
+
+    /* Header */
+    header{
+        background:#333;
+        color:white;
+        padding:15px 0;
+    }
+
+    .container{
+        width:90%;
+        max-width:1200px;
+        margin:auto;
+    }
+
+    nav{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+    }
+
+    nav ul{
+        list-style:none;
+        display:flex;
+    }
+
+    nav ul li{
+        margin-left:20px;
+    }
+
+    nav ul li a{
+        color:white;
+        text-decoration:none;
+    }
+
+    /* Contact Section */
+    .contact-section{
+        display:flex;
+        flex-wrap:wrap;
+        justify-content:center;
+        align-items:center;
+        padding:50px 20px;
+        gap:30px;
+    }
+
+    .contact-image{
+        flex:1;
+        min-width:300px;
+    }
+
+    .contact-image img{
+        width:100%;
+        border-radius:10px;
+        box-shadow:0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .contact-form{
+        flex:1;
+        min-width:300px;
+        background:white;
+        padding:25px;
+        border-radius:10px;
+        box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .contact-form h2{
+        margin-bottom:20px;
+        text-align:center;
+    }
+
+    label{
+        display:block;
+        margin-bottom:5px;
+        font-weight:bold;
+    }
+
+    input,
+    textarea{
+        width:100%;
+        padding:10px;
+        margin-bottom:15px;
+        border:1px solid #ccc;
+        border-radius:5px;
+    }
+
+    button{
+        width:100%;
+        padding:12px;
+        background:#007bff;
+        color:white;
+        border:none;
+        border-radius:5px;
+        cursor:pointer;
+        font-size:16px;
+    }
+
+    button:hover{
+        background:#0056b3;
+    }
+
+    /* Footer */
+    footer{
+        background:#333;
+        color:white;
+        text-align:center;
+        padding:15px;
+        margin-top:30px;
+    }
+
+    @media(max-width:768px){
+        .contact-section{
+            flex-direction:column;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Header -->
+<header>
+    <div class="container">
+        <nav>
+            <h1>My Website</h1>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- Contact Section -->
+<section class="contact-section">
+
+    <!-- Image -->
+    <div class="contact-image">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800"
+             alt="Contact Us">
+    </div>
+
+    <!-- Form -->
+    <div class="contact-form">
+        <h2>Contact Us</h2>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <label for="id_name">Full Name</label>
+            <input type="text" name="name" id="id_name" required>
+
+            <label for="id_email">Email</label>
+            <input type="email" name="email" id="id_email" required>
+
+            <label for="id_message">Message</label>
+            <textarea name="message" id="id_message" rows="5" required></textarea>
+
+            <button type="submit">Send Message</button>
+        </form>
+    </div>
+
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>&copy; 2025 My Website. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
